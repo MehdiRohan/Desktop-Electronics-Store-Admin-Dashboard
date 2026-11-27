@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="820.0" prefWidth="1240.0" styleClass="auth-bg"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.ronsmart.app.controllers.LoginController">
+
+    <VBox alignment="CENTER" maxHeight="560" maxWidth="430" spacing="16" styleClass="auth-card">
+
+        <ImageView fx:id="logoView" fitHeight="64.0" fitWidth="84.0" preserveRatio="true" />
+
+        <VBox alignment="CENTER" spacing="4">
+            <Label styleClass="page-title" text="Welcome back" />
+            <Label styleClass="muted-text" text="Sign in to Ron's Mart to shop or manage your store" />
+        </VBox>
+
+        <Label fx:id="warningLabel" managed="false" maxWidth="Infinity" styleClass="error-banner" text="" visible="false" wrapText="true" />
+
+        <VBox spacing="6">
+            <Label style="-fx-font-weight: bold;" text="Email" />
+            <TextField fx:id="emailField" onAction="#loginAction" prefWidth="350" promptText="Enter your email" />
+        </VBox>
+
+        <VBox spacing="6">
+            <Label style="-fx-font-weight: bold;" text="Password" />
+            <PasswordField fx:id="passwordField" onAction="#loginAction" prefWidth="350" promptText="Enter your password" />
+            <TextField fx:id="passwordTextField" managed="false" onAction="#loginAction" prefWidth="350" promptText="Enter your password" visible="false" />
+            <Button fx:id="togglePasswordBtn" maxWidth="Infinity" onAction="#togglePassword" styleClass="btn-secondary" text="Show Password" />
+        </VBox>
+
+        <Button fx:id="loginButton" maxWidth="Infinity" onAction="#loginAction" styleClass="btn-primary" style="-fx-padding: 11;" text="Sign In" />
+
+        <HBox alignment="CENTER" spacing="6">
+            <Label styleClass="muted-text" text="New to Ron's Mart?" />
+            <Hyperlink fx:id="registerLink" onAction="#gotoRegister" text="Create an account" />
+        </HBox>
+
+        <Button maxWidth="Infinity" onAction="#backToStore" styleClass="btn-secondary" text="← Back to Store" />
+    </VBox>
+</StackPane>

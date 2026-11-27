@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="640.0" spacing="18" style="-fx-background-color: #FFFFFF;"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ronsmart.app.controllers.ProductDetailController">
+    <padding>
+        <Insets bottom="24" left="24" right="24" top="24" />
+    </padding>
+
+    <HBox spacing="24">
+        <VBox alignment="CENTER" prefHeight="250" prefWidth="250"
+              style="-fx-background-color: #F8FAFC; -fx-background-radius: 14; -fx-border-color: #E2E8F0; -fx-border-radius: 14; -fx-padding: 14;">
+            <ImageView fx:id="productImageView" fitHeight="220" fitWidth="220" preserveRatio="true" />
+        </VBox>
+
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <HBox spacing="8">
+                <Label fx:id="categoryBadge" styleClass="badge-category" text="Category" />
+                <Label fx:id="stockBadge" styleClass="badge-instock" text="In Stock" />
+            </HBox>
+
+            <Label fx:id="nameLabel" styleClass="page-title" text="Product Name" wrapText="true" />
+            <Label fx:id="priceLabel" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #4F46E5;" text="৳ 0" />
+
+            <Separator />
+
+            <Label styleClass="sidebar-heading" text="DESCRIPTION" />
+            <Label fx:id="descriptionLabel" styleClass="muted-text"
+                   style="-fx-font-size: 13px; -fx-text-fill: #334155;"
+                   text="Genuine electronics product available at Ron's Mart."
+                   wrapText="true" />
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label style="-fx-font-weight: bold;" text="Quantity:" />
+                <Spinner fx:id="qtySpinner" prefWidth="90" />
+            </HBox>
+
+            <HBox spacing="10">
+                <Button fx:id="addToCartButton" onAction="#handleAddToCart" styleClass="btn-outline-primary" text="Add to Cart" />
+                <Button fx:id="buyNowButton" onAction="#handleBuyNow" styleClass="btn-primary" text="Buy Now" />
+                <Button onAction="#handleClose" styleClass="btn-secondary" text="Close" />
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

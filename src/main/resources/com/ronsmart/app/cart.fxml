@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="820.0" prefWidth="1240.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ronsmart.app.controllers.CartController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+            <ImageView fx:id="brandLogo" fitHeight="42" fitWidth="42" preserveRatio="true" />
+            <VBox spacing="1">
+                <Label styleClass="brand-title" text="Shopping Cart" />
+                <Label fx:id="cartHeaderCountLabel" styleClass="brand-subtitle" text="0 items in your cart" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#openAccount" styleClass="btn-outline-primary" text="My Orders" />
+            <Button onAction="#continueShopButton" styleClass="btn-secondary" text="← Continue Shopping" />
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <HBox spacing="24">
+            <padding>
+                <Insets bottom="24" left="24" right="24" top="24" />
+            </padding>
+
+            <!-- LEFT: CART ITEMS -->
+            <VBox spacing="14" styleClass="card" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="section-title" text="Cart Items" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="clearCartBtn" onAction="#clearCartAction" styleClass="btn-danger-soft" text="Clear Cart" />
+                </HBox>
+
+                <Separator />
+
+                <VBox fx:id="emptyCartBox" alignment="CENTER" managed="false" spacing="14" visible="false" VBox.vgrow="ALWAYS">
+                    <Label styleClass="section-title" text="Your cart is empty" />
+                    <Label styleClass="muted-text" text="Add smartphones, watches, or accessories from the store to get started." />
+                    <Button onAction="#continueShopButton" styleClass="btn-primary" text="Browse Store" />
+                </VBox>
+
+                <ScrollPane fx:id="cartScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="cartItemsBox" spacing="12" />
+                    </content>
+                </ScrollPane>
+            </VBox>
+
+            <!-- RIGHT: ORDER SUMMARY & CHECKOUT -->
+            <VBox maxWidth="420" minWidth="380" prefWidth="400" spacing="14" styleClass="card">
+                <Label styleClass="section-title" text="Checkout &amp; Summary" />
+                <Separator />
+
+                <VBox spacing="6">
+                    <Label style="-fx-font-weight: bold;" text="Promo / Coupon Code" />
+                    <HBox spacing="8">
+                        <TextField fx:id="couponField" promptText="e.g. RON10, WELCOME15" HBox.hgrow="ALWAYS" />
+                        <Button onAction="#applyCouponAction" styleClass="btn-outline-primary" text="Apply" />
+                    </HBox>
+                    <Label fx:id="couponStatusLabel" managed="false" styleClass="muted-text" text="" visible="false" wrapText="true" />
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label style="-fx-font-weight: bold;" text="Delivery Address" />
+                    <TextField fx:id="addressField" promptText="House, road, area, city" />
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label style="-fx-font-weight: bold;" text="Payment Method" />
+                    <ComboBox fx:id="paymentComboBox" maxWidth="Infinity" />
+                </VBox>
+
+                <Separator />
+
+                <HBox>
+                    <Label styleClass="muted-text" text="Subtotal" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="subtotalLabel" style="-fx-font-weight: bold;" text="৳ 0" />
+                </HBox>
+
+                <HBox>
+                    <Label styleClass="muted-text" text="Discount" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="discountLabel" style="-fx-font-weight: bold; -fx-text-fill: #10B981;" text="- ৳ 0" />
+                </HBox>
+
+                <HBox>
+                    <Label styleClass="muted-text" text="Shipping" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #10B981;" text="Free" />
+                </HBox>
+
+                <Separator />
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Total" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="totalLabel" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #4F46E5;" text="৳ 0" />
+                </HBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button fx:id="checkoutButton" maxWidth="Infinity" onAction="#proceedToCheckout"
+                        styleClass="btn-success" style="-fx-padding: 12; -fx-font-size: 14px;"
+                        text="Place Order" />
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>
